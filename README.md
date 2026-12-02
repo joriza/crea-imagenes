@@ -2,7 +2,13 @@
 
 Proyecto portable para generar imágenes con IA en una máquina **solo CPU** (AMD Ryzen 7 5700G, 32 GB RAM, sin GPU dedicada), usando [stable-diffusion.cpp](https://github.com/leejet/stable-diffusion.cpp) y **Z-Image-Turbo**.
 
-Todo vive dentro de esta carpeta: nada se instala en el sistema. Borrar la carpeta revierte todo.
+Nada se instala en el sistema: todo vive en la carpeta del proyecto y borrarla revierte todo. Este repo contiene **solo documentación y muestras** (~4 MB); los binarios (138 MB) y los modelos (12 GB) se descargan aparte — ver [Instalación](#instalar-los-binarios-no-incluidos-en-el-repo) y [Modelos](#modelos-descarga-manual-no-incluidos-en-el-repo).
+
+## Orden de puesta en marcha
+
+1. [Instalar los binarios](#instalar-los-binarios-no-incluidos-en-el-repo) (2 ZIP, 138 MB)
+2. [Descargar los modelos](#modelos-descarga-manual-no-incluidos-en-el-repo) (4 archivos, 12 GB)
+3. [Generar la primera imagen](#generar-una-imagen-cli)
 
 ## Stack tecnológico
 
@@ -32,17 +38,6 @@ odd/tasks/         plan de trabajo punta a punta
 docs/              documentación adicional
 ```
 
-## Modelos (descarga manual, no incluidos en el repo)
-
-Por tamaño (12 GB total, archivos >100 MB) los modelos no están versionados. Descargarlos así:
-
-| Archivo | Destino | Fuente |
-|---|---|---|
-| `z_image_turbo-Q4_K.gguf` (3,9 GB) | `models/diffusion/` | `leejet/Z-Image-Turbo-GGUF` (Hugging Face) |
-| `z_image_turbo-Q6_K.gguf` (5,3 GB, opcional) | `models/diffusion/` | ídem |
-| `Qwen3-4B-Instruct-2507-Q4_K_M.gguf` (2,5 GB) | `models/text_encoders/` | `unsloth/Qwen3-4B-Instruct-2507-GGUF` |
-| `ae.safetensors` (335 MB) | `models/vae/` | mirror ungated `auroraintech/flux-vae` |
-
 ## Requisitos
 
 - Windows x64, 32 GB RAM recomendado (el pico de VAE es ~1,7 GB; modelo residente ~3,7 GB)
@@ -58,6 +53,17 @@ Descargar los dos ZIP del release [master-1171-f93d45b](https://github.com/leeje
 | `sd-master-f93d45b-bin-win-cpu-x64.zip` | `bin/sd-cpu/` |
 | `sd-master-f93d45b-bin-win-vulkan-x64.zip` (opcional) | `bin/sd-vulkan/` |
 
+## Modelos (descarga manual, no incluidos en el repo)
+
+Por tamaño (12 GB total, archivos >100 MB) los modelos no están versionados. Descargarlos así:
+
+| Archivo | Destino | Fuente |
+|---|---|---|
+| `z_image_turbo-Q4_K.gguf` (3,9 GB) | `models/diffusion/` | `leejet/Z-Image-Turbo-GGUF` (Hugging Face) |
+| `z_image_turbo-Q6_K.gguf` (5,3 GB, opcional) | `models/diffusion/` | ídem |
+| `Qwen3-4B-Instruct-2507-Q4_K_M.gguf` (2,5 GB) | `models/text_encoders/` | `unsloth/Qwen3-4B-Instruct-2507-GGUF` |
+| `ae.safetensors` (335 MB) | `models/vae/` | mirror ungated `auroraintech/flux-vae` |
+
 ## Generar una imagen (CLI)
 
 Desde la raíz del proyecto:
@@ -66,7 +72,7 @@ Desde la raíz del proyecto:
 bin\sd-cpu\sd-cli.exe --threads 8 --diffusion-model models/diffusion/z_image_turbo-Q4_K.gguf
   --vae models/vae/ae.safetensors --llm models/text_encoders/Qwen3-4B-Instruct-2507-Q4_K_M.gguf
   -p "<prompt en inglés>" --cfg-scale 1.0 --steps 8 -H 512 -W 512 -o output/mi-imagen.png -v
-```text
+```
 
 Tiempo típico: **~4 minutos** por imagen a 512x512 con 8 hilos (50 % CPU).
 
@@ -80,12 +86,13 @@ Abrir `http://localhost:1234`. Consumir memoria mientras esté corriendo; detene
 
 ## Rendimiento medido (512x512, 8 pasos, Q4_K)
 
-| Backend | Total | Muestreo | VAE |
+| Modo | Total | Muestreo | VAE |
 |---|---|---|---|
-| CPU (`bin/sd-cpu`) | 171-260 s | ~19 s/paso | 12-18 s |
-| Vulkan iGPU (`bin/sd-vulkan`) | 164 s | ~18 s/paso | 7 s |
+| CPU 16 hilos | 171-260 s | ~19 s/paso | 12-18 s |
+| CPU 8 hilos (50 %, recomendado) | ~220-240 s | ~24 s/paso | 12-18 s |
+| Vulkan iGPU | 164 s | ~18 s/paso | 7 s |
 
-La ganancia de Vulkan es marginal (~4 %); CPU queda como opción por defecto por simplicidad.
+La ganancia de Vulkan es marginal (~4 %); CPU con 8 hilos queda como modo por defecto porque libera el equipo mientras renderiza.
 
 ## Documentación adicional
 
