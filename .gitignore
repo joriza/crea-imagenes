@@ -1,0 +1,9 @@
+# Salida local (imágenes generadas y logs) — no se versiona
+output/
+
+# Modelos: 12 GB, GitHub rechaza archivos >100 MB.
+# Instrucciones de descarga en la sección "Modelos" del README.
+models/
+
+# Estado del agente local
+.atl/
