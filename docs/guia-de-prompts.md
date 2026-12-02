@@ -35,6 +35,21 @@ Lecciones probadas con este setup (512x512, 8 pasos, cfg 1.0). Ver imágenes de 
 | 3D Pixar | `3D render, Pixar style, soft studio lighting` | ⭐ muy bueno |
 | B&N noir | `black and white photography, film noir` | bueno; reforzar con `monochrome, grayscale` para quitar color residual |
 
+### Serie B — faro en acantilado con tormenta (`output/muestras-estilos-2/`, seed 7)
+
+| Estilo | Directiva | Veredicto |
+|---|---|---|
+| Cyberpunk neón | `cyberpunk neon style, glowing pink and cyan lights` | ⭐ excelente |
+| Gouache | `gouache painting, matte opaque colors, thick painterly strokes` | ⭐ muy bueno |
+| Sumi-e | `japanese sumi-e ink painting, rice paper, negative space` | ⭐ excelente |
+| Low poly | `low poly 3D art, geometric triangular facets, flat shading` | ⭐ impecable |
+| Cómic | `comic book illustration, halftone dot shading, bold outlines` | ⭐ sobresaliente |
+| Vitral | `stained glass window art, leaded glass panels, jewel tones` | ⭐ sobresaliente |
+| Plasticina | `claymation stop motion, plasticine clay texture` | ⭐ excelente |
+| Doble exposición | `double exposure, silhouette merged with landscape` | ⭐ excelente |
+
+Nota: estilos "cute" o serenos (gouache, claymation, low poly) tienden a suavizar la tormenta del prompt; si el clima importa, nombrarlo también como sustantivo propio (`storm, rain, dramatic weather`).
+
 ## Parámetros
 
 | Parámetro | Valor usado | Nota |

@@ -113,21 +113,29 @@ La ganancia de Vulkan es marginal (~4 %); CPU con 8 hilos queda como modo por de
 - [docs/hoja-de-ruta.md](docs/hoja-de-ruta.md) — etapas de mejora pendientes (calidad, resolución, otros modelos)
 - [odd/tasks/imagen-local-cpu.md](odd/tasks/imagen-local-cpu.md) — plan original con evidencia de cada etapa
 
-## Galería: el mismo prompt, 8 estilos
+## Galería: un mismo sujeto, 16 estilos
 
-Prompt base: `a red fox in a forest` + directiva de estilo. Todas generadas con Q4_K, 512x512, 8 pasos, 8 hilos. Parámetros completos de cada prompt en [`docs/guia-de-prompts.md`](docs/guia-de-prompts.md).
+Sujeto único: `a red fox in a forest`. Cada imagen cambia solo la directiva de estilo. Parámetros completos de cada prompt en [`docs/guia-de-prompts.md`](docs/guia-de-prompts.md). Muestras generadas a 512x512, 8 pasos, 8 hilos.
 
-| Fotorrealismo — *photo de fauna, 85mm, luz dorada* | Concept art — *pintura digital fantasía, colores vibrantes* |
+| 1. Fotorrealismo — *foto de fauna, 85mm, luz dorada* | 2. Concept art — *pintura digital fantasía* |
 |---|---|
 | ![Fotorrealismo](docs/muestras/1-fotorrealismo.png) | ![Concept art](docs/muestras/2-concept-art.png) |
-| **Óleo** — *pinceladas visibles, estilo clásico* | **Acuarela** — *bordes suaves, textura de papel* |
+| **3. Óleo** — *pinceladas visibles, estilo clásico* | **4. Acuarela** — *bordes suaves, papel* |
 | ![Óleo](docs/muestras/3-oleo.png) | ![Acuarela](docs/muestras/4-acuarela.png) |
-| **Anime** — *cel shading, estética Ghibli* | **Pixel art** — *sprite 16-bit estilo SNES* |
+| **5. Anime** — *cel shading, estética Ghibli* | **6. Pixel art** — *sprite 16-bit estilo SNES* |
 | ![Anime](docs/muestras/5-anime.png) | ![Pixel art](docs/muestras/6-pixel-art.png) |
-| **Render 3D (Pixar)** — *personaje tierno, luz de estudio* | **B&N film noir** — *alto contraste, niebla, sombras* |
+| **7. Render 3D (Pixar)** — *personaje tierno, luz de estudio* | **8. B&N film noir** — *alto contraste, sombras* |
 | ![Render 3D](docs/muestras/7-render-3d.png) | ![B&N](docs/muestras/8-bn-film-noir.png) |
+| **9. Cyberpunk neón** — *luces rosa/cian, lluvia, ciudad* | **10. Gouache** — *colores mates, pincelada gruesa* |
+| ![Cyberpunk](docs/muestras/cruce-zorro/1-cyberpunk.png) | ![Gouache](docs/muestras/cruce-zorro/2-gouache.png) |
+| **11. Sumi-e** — *tinta japonesa, espacio negativo* | **12. Low poly** — *facetas geométricas* |
+| ![Sumi-e](docs/muestras/cruce-zorro/3-sumie.png) | ![Low poly](docs/muestras/cruce-zorro/4-lowpoly.png) |
+| **13. Cómic** — *halftone, tinta gruesa* | **14. Vitral** — *vidrio emplomado gótico* |
+| ![Cómic](docs/muestras/cruce-zorro/5-comic.png) | ![Vitral](docs/muestras/cruce-zorro/6-vitral.png) |
+| **15. Plasticina** — *claymation, textura a mano* | **16. Doble exposición** — *silueta con bosque y niebla* |
+| ![Plasticina](docs/muestras/cruce-zorro/7-plasticina.png) | ![Doble exposición](docs/muestras/cruce-zorro/8-doble-exposicion.png) |
 
-Conclusión de la serie: el modelo maneja bien **cualquier estilo**; sus puntos débiles son el texto/números y los logos exactos.
+Conclusión: el modelo maneja bien **cualquier estilo** sobre el mismo sujeto; sus puntos débiles son el texto/números y los logos exactos.
 
 ## Estado actual
 
