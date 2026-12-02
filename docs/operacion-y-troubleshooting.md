@@ -46,7 +46,19 @@ bin\sd-cpu\sd-cli.exe --threads 8 --diffusion-model models/diffusion/z_image_tur
 | VAE decode | 12-18 s |
 | Carga de modelos desde disco | <1 s a 4,3 GB/s (SSD, en caliente) |
 
-## Pendiente de medir
+## Punto dulce de hilos (medido 2026-12-02)
 
-- **Punto dulce de hilos**: probar `--threads 4` y `--threads 6` con el mismo prompt/seed y comparar tiempo por imagen. La hipótesis es que se puede bajar del 50 % de CPU sin perder mucho tiempo.
-- Vulkan con `--threads 8` (la iGPU toma parte del trabajo de CPU).
+Benchmark con seed 42, mismo prompt, 512x512, 8 pasos, Q4_K (`output/bench-hilos/`). Las 5 imágenes resultaron idénticas (md5): los hilos solo afectan velocidad, no calidad.
+
+| Hilos | Muestreo | VAE | vs 16 h |
+|---|---|---|---|
+| 16 | 132 s | 12 s | — |
+| 12 | 141 s | 12 s | +7 % |
+| 8 | 153 s | 12 s | +16 % |
+| 6 | 179 s | 13 s | +36 % |
+| 4 | 246 s | 18 s | +86 % |
+
+- 16→8: plano (+16 % por bajar a mitad de CPU) → 8 hilos es default.
+- 8→6: +18 % por liberar otro 12 % de CPU → aceptable si hay que trabajar en paralelo.
+- 6→4: +37 % → evitar; 4 hilos satura los núcleos físicos y degrada también el VAE.
+- Pendiente: Vulkan a 8 hilos (no medido).

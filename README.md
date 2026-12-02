@@ -25,7 +25,19 @@ Nada se instala en el sistema: todo vive en la carpeta del proyecto y borrarla r
 
 Generar con `--threads 8` (mitad de los 16 hilos): **libera el equipo para seguir trabajando** mientras renderiza. Cuesta ~3m40s-4m por imagen en vez de ~3m — más tiempo, pero **no el doble**.
 
-Punto dulce pendiente: conviene probar `--threads 4` y `--threads 6` para ver hasta cuánto se puede bajar sin penalizar demasiado el tiempo.
+**Punto dulce medido (seed fija, mismo prompt, calidad idéntica — ver `docs/operacion-y-troubleshooting.md`):**
+
+| Hilos | % CPU | Muestreo | vs 16 h |
+|---|---|---|---|
+| 16 | ~100 % | 132 s | — |
+| 12 | ~75 % | 141 s | +7 % |
+| 8 | ~50 % | 153 s | +16 % |
+| 6 | ~37 % | 179 s | +36 % |
+| 4 | ~25 % | 246 s | +86 % |
+
+- La curva es plana entre 16 y 8 hilos; **6 hilos** es el mejor compromiso si necesitás más margen (+36 % de tiempo, ~4 min/imagen).
+- **4 hilos o menos no conviene**: los núcleos físicos se saturan y también degrada el VAE.
+- Regla: **8 por defecto, 6 si trabajás algo pesado en paralelo.**
 
 ## Estructura
 
