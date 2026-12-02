@@ -7,3 +7,9 @@ models/
 
 # Estado del agente local
 .atl/
+
+# Binarios de terceros (138 MB): se descargan del release upstream, no se versionan
+bin/
+
+# Proceso de trabajo local del agente
+odd/

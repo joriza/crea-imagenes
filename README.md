@@ -24,8 +24,7 @@ Punto dulce pendiente: conviene probar `--threads 4` y `--threads 6` para ver ha
 ## Estructura
 
 ```text
-bin/sd-cpu/        binarios CPU (sd-cli.exe, sd-server.exe)  ← build por defecto
-bin/sd-vulkan/     binarios Vulkan (usa la iGPU Vega 8)
+bin/               binarios sd.cpp (138 MB, NO versionado — ver "Instalar los binarios")
 models/            modelos GGUF y VAE (12 GB, NO versionado — ver "Modelos")
 output/            imágenes generadas + logs (NO versionado)
 docs/muestras/     muestras de estilos incluidas en este README
@@ -48,7 +47,16 @@ Por tamaño (12 GB total, archivos >100 MB) los modelos no están versionados. D
 
 - Windows x64, 32 GB RAM recomendado (el pico de VAE es ~1,7 GB; modelo residente ~3,7 GB)
 - ~12 GB en disco para modelos y binarios
-- No se necesita compilador: son binarios precompilados (tag `master-1171-f93d45b`)
+- No se necesita compilador
+
+## Instalar los binarios (no incluidos en el repo)
+
+Descargar los dos ZIP del release [master-1171-f93d45b](https://github.com/leejet/stable-diffusion.cpp/releases/tag/master-1171-f93d45b) de stable-diffusion.cpp y extraer:
+
+| ZIP | Extraer en |
+|---|---|
+| `sd-master-f93d45b-bin-win-cpu-x64.zip` | `bin/sd-cpu/` |
+| `sd-master-f93d45b-bin-win-vulkan-x64.zip` (opcional) | `bin/sd-vulkan/` |
 
 ## Generar una imagen (CLI)
 
